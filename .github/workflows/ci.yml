@@ -42,8 +42,13 @@ jobs:
   lint:
     name: Lint
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     steps:
       - uses: actions/checkout@v4
+
+      - name: Check Mermaid diagrams parse
+        uses: jasonworden/mermaid-lint-action@2d000e1499185fc65d0f3cda77fd94b391367beb # v1.5.0
 
       - name: Install uv
         uses: astral-sh/setup-uv@v4
