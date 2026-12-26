@@ -17,7 +17,7 @@ graph TB
         Vec["Vector Store\nchunk1, chunk2, ..."]
         Chat --- Vec
     end
-    subgraph graph ["Context Graph (Three Memory Types)"]
+    subgraph ctx ["Context Graph (Three Memory Types)"]
         direction LR
         P1["Person"] -->|WORKS_FOR| O1["Organization"]
         P1 -->|DIAGNOSED_WITH| D1["Diagnosis"]
@@ -25,7 +25,7 @@ graph TB
         P1 -.->|conversation| Msg["Messages"]
         D1 -.->|reasoning| Trace["Decision Trace"]
     end
-    flat -->|upgrade to| graph
+    flat -->|upgrade to| ctx
 ```
 
 ## The Problem with Flat Memory
